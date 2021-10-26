@@ -1,5 +1,5 @@
 resource "mongodbatlas_cluster" "cluster" {
-  project_id             = mongodbatlas_project.project.id
+  project_id             = var.project_id
   name                   = var.cluster_name
   mongo_db_major_version = var.mongodbversion
   cluster_type           = "REPLICASET"
@@ -21,4 +21,3 @@ resource "mongodbatlas_cluster" "cluster" {
 output "connection_strings" {
   value = mongodbatlas_cluster.cluster.connection_strings[0].standard_srv
 }
-

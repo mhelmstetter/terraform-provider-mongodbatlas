@@ -8,8 +8,14 @@ resource "aws_iam_role_policy" "test_policy" {
     "Statement": [
       {
         "Effect": "Allow",
-		"Action": "*",
-		"Resource": "*"
+		"Action": [
+        "kms:Encrypt",
+        "kms:Decrypt",
+        "kms:ReEncrypt*",
+        "kms:GenerateDataKey*",
+        "kms:DescribeKey"
+    ],
+		"Resource": "${aws_kms_key.atlas_backup.arn}"
       }
     ]
   }
