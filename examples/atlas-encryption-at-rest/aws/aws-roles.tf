@@ -22,6 +22,11 @@ resource "aws_iam_role_policy" "test_policy" {
   EOF
 }
 
+resource "aws_kms_key" "atlas_backup" {
+  enable_key_rotation = true
+  key_usage           = "ENCRYPT_DECRYPT"
+}
+
 resource "aws_iam_role" "test_role" {
   name = "mongo_setup_test_role"
 
