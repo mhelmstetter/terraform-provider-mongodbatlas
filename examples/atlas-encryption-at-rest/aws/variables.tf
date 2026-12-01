@@ -12,7 +12,12 @@ variable "public_key" {
 variable "private_key" {
   type = string
 }
+variable "enable_kms_key_rotation" {
+  default = "true"
+}
+variable "mongodb_project_name" {
 
+}
 # aws
 variable "access_key" {
   type = string

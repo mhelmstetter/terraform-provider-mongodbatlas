@@ -15,16 +15,11 @@ resource "aws_iam_role_policy" "test_policy" {
         "kms:GenerateDataKey*",
         "kms:DescribeKey"
     ],
-		"Resource": "${aws_kms_key.atlas_backup.arn}"
+		"Resource": "${aws_kms_key.encrypt.arn}"
       }
     ]
   }
   EOF
-}
-
-resource "aws_kms_key" "atlas_backup" {
-  enable_key_rotation = true
-  key_usage           = "ENCRYPT_DECRYPT"
 }
 
 resource "aws_iam_role" "test_role" {
